@@ -1,0 +1,10 @@
+{
+  "dev": {
+    "host": "localhost",
+    "port": 3306,
+    "username": "root",
+    "password": "saswata12",
+    "dialect": "mysql",
+    "database": "rocked"
+  }
+}

@@ -1,0 +1,86 @@
+Schema
+
+Sample users data:
+    {
+      "gender": "female",
+      "name": { "title": "Miss", "first": "Úrsula", "last": "Laureano" },
+      "enabled": true,
+      "email": "ursula.laureano@example.com",
+      
+      "department": "HR"
+    },
+    {
+      "gender": "male",
+      "name": { "title": "Mr", "first": "Rishi", "last": "Sheikh" },
+      "enabled": true,
+      "email": "rishi.sheikh@example.com",
+      
+      "department": "HR"
+    }
+
+Sample video data:
+    {
+      "id": "2",
+      "title": "video 2",
+      "description": "This is description of video 2",
+      "url": "https://rocked.com/testVideo2.mp4",
+      "publishDate": "2025-01-01"
+    },
+
+tentative design: 
+
+users:
+
+id INT
+title ENUM
+first_name STR
+last_name STR
+email STR
+enabled BOOL
+department ENUM
+created_at TIMESTAMP
+updated_at TIMESTAMP
+
+index: id, email(unique)
+possible queries: 
+select * from users where email = '...';
+select * from users where id = ...;
+
+videos:
+
+id INT
+title STR
+description STR
+url STR
+published_at TIMESTAMP
+created_at TIMESTAMP
+updated_at TIMESTAMP
+
+index: id, url (unique), title (if required, non-unique)
+possible queries: 
+select * from users where url = '...';
+select * from users where title ilike '...%';
+
+views:
+
+id INT
+user_id INT
+video_id INT
+completion_percent FLOAT
+score FLOAT
+created_at TIMESTAMP
+updated_at TIMESTAMP
+
+index: id, user_id (non-unique), video_id (non-unique)
+
+possible queries: 
+select * from users where user_id = ...;
+select * from users where video_id = ...;
+
+user_profile:
+
+id INT
+user_id INT
+score FLOAT
+created_at TIMESTAMP
+updated_at TIMESTAMP
